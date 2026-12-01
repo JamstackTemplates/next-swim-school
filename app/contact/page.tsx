@@ -4,7 +4,8 @@ import { DeskHoursTable } from '../../components/desk-hours-table';
 import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
 import { OpenBadge } from '../../components/open-badge';
 import { PageHead } from '../../components/page-head';
-import { DepthMarker, EastBeachVignette } from '../../components/pool-art';
+import { DepthMarker } from '../../components/pool-art';
+import { schoolLocationVisual } from '../../components/school-details';
 import { business } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 import { site } from '../../lib/site';
@@ -44,12 +45,17 @@ export default function ContactPage() {
                   The online enquiry form is not connected on this preview. Email us at{' '}
                   <a className="text-link wrap-anywhere" href={`mailto:${business.email}`}>
                     {business.email}
-                  </a>{' '}
-                  or call{' '}
-                  <a className="text-link tabular-nums" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
-                    {business.phone}
-                  </a>{' '}
-                  during desk hours.
+                  </a>
+                  {business.phone ? (
+                    <>
+                      {' '}
+                      or call{' '}
+                      <a className="text-link tabular-nums" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
+                        {business.phone}
+                      </a>
+                    </>
+                  ) : null}
+                  {business.deskHours.length > 0 ? ' during desk hours.' : '.'}
                 </p>
               </div>
             )}
@@ -83,7 +89,9 @@ export default function ContactPage() {
         {/* Right: email, phone, desk hours, location vignette */}
         <aside aria-label="Pool desk contact details" className="space-y-6 lg:col-span-5">
           <div className="tile-panel p-6">
-            <h2 className="font-display text-xl font-extrabold text-ink">Email &amp; phone</h2>
+            <h2 className="font-display text-xl font-extrabold text-ink">
+              {business.phone ? 'Email & phone' : 'Email'}
+            </h2>
             <p className="mt-3">
               <a className="text-link wrap-anywhere text-base font-semibold" href={`mailto:${business.email}`}>
                 {business.email}
@@ -102,20 +110,24 @@ export default function ContactPage() {
             ) : null}
           </div>
 
-          <div className="tile-panel p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-xl font-extrabold text-ink">Pool desk hours</h2>
-              <OpenBadge hours={business.deskHours} />
+          {business.deskHours.length > 0 ? (
+            <div className="tile-panel p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-display text-xl font-extrabold text-ink">Pool desk hours</h2>
+                <OpenBadge hours={business.deskHours} />
+              </div>
+              <div className="mt-4">
+                <DeskHoursTable hours={business.deskHours} />
+              </div>
             </div>
-            <div className="mt-4">
-              <DeskHoursTable hours={business.deskHours} />
-            </div>
-          </div>
+          ) : null}
 
-          <div className="tile-panel space-y-4 p-6">
-            <EastBeachVignette />
-            <p className="text-sm leading-relaxed text-muted">{business.location}</p>
-          </div>
+          {business.location ? (
+            <div className="tile-panel space-y-4 p-6">
+              {schoolLocationVisual}
+              <p className="text-sm leading-relaxed text-muted">{business.location}</p>
+            </div>
+          ) : null}
         </aside>
       </div>
     </>

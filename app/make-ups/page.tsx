@@ -3,6 +3,7 @@ import { PageHead } from '../../components/page-head';
 import { DepthMarker, LaneRope, PoolRulesSign } from '../../components/pool-art';
 import { PoolIcon } from '../../components/pool-icons';
 import { SiteLink } from '../../components/site-link';
+import { business } from '../../content/business';
 import { buildMakeupRules, makeupPolicy, makeupSwims } from '../../content/makeups';
 import { poolById } from '../../content/pools';
 import { formatClock12 } from '../../lib/hours';
@@ -10,8 +11,7 @@ import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Make-ups',
-  description:
-    'Plain-English make-up lesson policy for Otter Pond Swim School: notice cutoff, credits per term, Sunday make-up swims, closures and illness.',
+  description: `Plain-English make-up lesson policy for ${business.name}: notice cutoff, credits per term, Sunday make-up swims, closures and illness.`,
   alternates: { canonical: absoluteUrl('/make-ups/') },
 };
 

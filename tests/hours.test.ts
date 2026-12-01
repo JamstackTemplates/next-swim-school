@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { business } from '../content/business.ts';
-import { DAYS, deskStatus, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, deskStatus, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const hours: OpeningHours[] = DAYS.map(day => (day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' }));
+const sampleDeskHours = parseOpeningHours(
+  'Mo-Tu 15:00–20:00; We 09:00–10:30, 15:00–20:00; Th-Fr 15:00–20:00; Sa 07:30–13:00; Su 08:30–11:30 (Make-up swims only)',
+);
 const at = (date: string, zone = 'America/New_York') => openingLabel(hours, zone, new Date(date));
-const deskAt = (date: string) => deskStatus(business.deskHours, 'America/Los_Angeles', new Date(date));
+const deskAt = (date: string) => deskStatus(sampleDeskHours, 'America/Los_Angeles', new Date(date));
 
 test('opening inclusive, closing exclusive; business zone wins over visitor zone', () => {
   assert.equal(at('2026-11-17T13:59:00Z'), 'Closed · opens today at 09:00');
@@ -55,7 +58,8 @@ test('missing/invalid zones stay neutral and 2027 America/Los_Angeles DST change
 
 test('invalid/incomplete/overnight/overlapping split intervals name the weekday to fix', () => {
   assert.doesNotThrow(() => validateHours(hours));
-  assert.doesNotThrow(() => validateHours(business.deskHours));
+  if (business.deskHours.length) assert.doesNotThrow(() => validateHours(business.deskHours));
+  assert.deepEqual(parseOpeningHours(''), []);
   for (const opens of ['24:00', '9:00', '18:00']) {
     assert.throws(() => validateHours(hours.map(x => (x.day === 'Tuesday' ? { ...x, opens } : x))), /Tuesday/);
   }

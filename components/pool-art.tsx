@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { business } from '../content/business';
 import { asset } from '../lib/paths';
 
 export type CapColor = 'sun' | 'coral' | 'lime' | 'aqua' | 'violet' | 'orange' | 'navy' | 'otter';
@@ -25,8 +26,12 @@ const CAP_INK: Record<CapColor, string> = {
   otter: 'var(--cap-otter-ink)',
 };
 
-/** Brand wordmark: "Otter Pond" in Grandstander with a ripple ring around the O and Pip's tail. */
+/** Brand wordmark in Grandstander with a ripple ring and Pip's tail, derived from business.name. */
 export function Wordmark({ className = '' }: { className?: string }) {
+  const split = /^(.+?)\s+(Swim School|Swimming School|Swim Academy|Aquatics)$/i.exec(business.name.trim());
+  const primary = split ? split[1] : business.name;
+  const secondary = split ? split[2] : '';
+
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <svg
@@ -55,11 +60,13 @@ export function Wordmark({ className = '' }: { className?: string }) {
       </svg>
       <span className="flex flex-col leading-none">
         <span className="font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-          Otter Pond
+          {primary}
         </span>
-        <span className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted">
-          Swim School
-        </span>
+        {secondary ? (
+          <span className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted">
+            {secondary}
+          </span>
+        ) : null}
       </span>
     </span>
   );
@@ -558,12 +565,16 @@ export function ReachThrow({ className = '' }: { className?: string }) {
 
 /** Simple illustrated Green Lake east beach location vignette. */
 export function EastBeachVignette({ className = '' }: { className?: string }) {
+  const split = /^(.+?)\s+(Swim School|Swimming School|Swim Academy|Aquatics)$/i.exec(business.name.trim());
+  const topLabel = (split ? split[1] : business.name).toUpperCase();
+  const bottomLabel = (split ? split[2] : 'SWIM SCHOOL').toUpperCase();
+
   return (
     <svg
       viewBox="0 0 420 210"
       fill="none"
       role="img"
-      aria-label="Map vignette showing Otter Pond Swim School just across the park path from Green Lake Park's east beach."
+      aria-label={`Map vignette showing ${business.name} just across the park path from Green Lake Park's east beach.`}
       className={`block h-auto w-full rounded-xl border-[2.5px] border-ink bg-deck ${className}`}
     >
       {/* Green Lake water on left */}
@@ -592,16 +603,16 @@ export function EastBeachVignette({ className = '' }: { className?: string }) {
         </g>
       ))}
 
-      {/* Otter Pond Swim School tiled roof */}
+      {/* Swim school tiled roof */}
       <g transform="translate(248, 56)">
         <rect x="0" y="0" width="128" height="74" rx="12" fill="var(--tile)" stroke="var(--ink)" strokeWidth="3" />
         <rect x="10" y="10" width="108" height="54" rx="6" fill="var(--water-soft)" stroke="var(--grout)" strokeWidth="2" />
         <line x1="12" y1="37" x2="116" y2="37" stroke="var(--coral)" strokeWidth="3.5" strokeDasharray="8 6" />
         <text x="64" y="31" textAnchor="middle" fill="var(--ink)" fontFamily="var(--font-display)" fontWeight="800" fontSize="13">
-          OTTER POND
+          {topLabel}
         </text>
         <text x="64" y="53" textAnchor="middle" fill="var(--ink-muted)" fontFamily="var(--font-sans)" fontWeight="700" fontSize="10">
-          SWIM SCHOOL
+          {bottomLabel}
         </text>
       </g>
       {/* Pointer arrow from path to door */}

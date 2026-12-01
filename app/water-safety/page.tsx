@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import { PageHead } from '../../components/page-head';
 import { DepthMarker, PipOnKickboard, ReachThrow } from '../../components/pool-art';
 import { SafetySignsWall } from '../../components/safety-signs';
+import { business } from '../../content/business';
 import { safetyTips } from '../../content/safety';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Water Safety',
-  description:
-    'Free, practical water-safety tips for families from Otter Pond Swim School — for baths, home pools, Green Lake and open water.',
+  description: `Free, practical water-safety tips for families from ${business.name} — for baths, home pools, lakes and open water.`,
   alternates: { canonical: absoluteUrl('/water-safety/') },
 };
 

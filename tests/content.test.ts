@@ -10,7 +10,7 @@ import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 import { validateAllContent } from '../lib/validate-content.ts';
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'phone', 'location'] as const) {
+  for (const key of ['name', 'tagline', 'introduction', 'email'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');

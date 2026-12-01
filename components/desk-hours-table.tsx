@@ -1,10 +1,16 @@
+import { business } from '../content/business';
 import { dayPeriods, formatClock12, type OpeningHours } from '../lib/hours';
+import { timeZoneLabel } from '../lib/time-zone';
 
-/** Semantic table of pool desk hours, including Wednesday split periods and Sunday note. */
+/** Semantic table of pool desk hours, including split periods and optional day notes. */
 export function DeskHoursTable({ hours }: { hours: readonly OpeningHours[] }) {
+  if (hours.length === 0) return null;
+  const tz = timeZoneLabel(business.timeZone);
   return (
     <table className="w-full border-collapse text-left text-sm sm:text-base tabular-nums">
-      <caption className="sr-only">Pool front desk hours in Seattle (Pacific time)</caption>
+      <caption className="sr-only">
+        {tz ? `Pool front desk hours (${tz})` : 'Pool front desk hours'}
+      </caption>
       <tbody>
         {hours.map(entry => {
           const periods = dayPeriods(entry)
@@ -16,7 +22,7 @@ export function DeskHoursTable({ hours }: { hours: readonly OpeningHours[] }) {
                 {entry.day}
               </th>
               <td className="py-2.5 text-right text-ink">
-                <span>{periods}</span>
+                <span>{periods || 'Closed'}</span>
                 {entry.note ? (
                   <span className="mt-0.5 block text-xs font-medium text-muted">{entry.note}</span>
                 ) : null}

@@ -1,7 +1,21 @@
-import type { OpeningHours } from '../lib/hours.ts';
+import config from '../site.config.json' with { type: 'json' };
+import { parseOpeningHours, type OpeningHours } from '../lib/hours.ts';
+
+/** Homepage hero headline. */
+export const headline: string = "Little splashes to big lengths.";
+/** Plain-text introduction used on the homepage, metadata and structured data. */
+export const introduction: string = "Small classes in a warm, shallow pond, eight levels from first bubbles to all four strokes, and a make-up swim when life gets in the way.";
+/** Public contact address, never a private notification destination. */
+export const publicEmail = "hello@next-swim-school.jamstacks.net";
+/** Public phone number, or "" when omitted. */
+export const publicPhone: string = "(206) 555-0164";
+/** Physical address used on the public website, map embed and structured data, or "" when omitted. */
+export const mapAddress: string = "Across the path from Green Lake Park's east beach, Seattle, WA, 98115, US";
+/** Pool front-desk schedule in local time, or "" when omitted. */
+export const openingSchedule: string = "Mo-Tu 15:00–20:00; We 09:00–10:30, 15:00–20:00; Th-Fr 15:00–20:00; Sa 07:30–13:00; Su 08:30–11:30 (Make-up swims only)";
 
 export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
+  /** Public display name from site.config.json. */
   name: string;
   /** Short headline for the home page. */
   tagline: string;
@@ -9,20 +23,13 @@ export interface Business {
   introduction: string;
   /** Public contact address, never a private notification destination. */
   email: string;
-  /** Public phone number. */
+  /** Public phone number, or "" when omitted. */
   phone: string;
-  /** Landmark location description (no street number for gallery sample). */
+  /** Public location address, or "" when omitted. */
   location: string;
-  /** City, region and postal code for structured data. */
-  address: {
-    locality: string;
-    region: string;
-    postalCode: string;
-    country: string;
-  };
-  /** IANA time zone matching site.config.json. */
+  /** IANA time zone from site.config.json. */
   timeZone: string;
-  /** Pool front-desk hours in local America/Los_Angeles time. No range crosses midnight. */
+  /** Pool front-desk hours in local time, or [] when omitted. No range crosses midnight. */
   deskHours: readonly OpeningHours[];
   /** Contact page copy; the hosted form supports name, email and message only. */
   enquiries: {
@@ -36,35 +43,14 @@ export interface Business {
 }
 
 export const business: Business = {
-  name: 'Otter Pond Swim School',
-  tagline: 'Little splashes to big lengths.',
-  introduction:
-    'Small classes in a warm, shallow pond, eight levels from first bubbles to all four strokes, and a make-up swim when life gets in the way.',
-  email: 'hello@next-swim-school.jamstacks.net',
-  phone: '(206) 555-0164',
-  location: "Otter Pond Swim School, across the path from Green Lake Park's east beach, Seattle, WA 98115",
-  address: {
-    locality: 'Seattle',
-    region: 'WA',
-    postalCode: '98115',
-    country: 'US',
-  },
-  timeZone: 'America/Los_Angeles',
-  deskHours: [
-    { day: 'Monday', opens: '15:00', closes: '20:00' },
-    { day: 'Tuesday', opens: '15:00', closes: '20:00' },
-    {
-      day: 'Wednesday',
-      periods: [
-        { opens: '09:00', closes: '10:30' },
-        { opens: '15:00', closes: '20:00' },
-      ],
-    },
-    { day: 'Thursday', opens: '15:00', closes: '20:00' },
-    { day: 'Friday', opens: '15:00', closes: '20:00' },
-    { day: 'Saturday', opens: '07:30', closes: '13:00' },
-    { day: 'Sunday', opens: '08:30', closes: '11:30', note: 'Make-up swims only' },
-  ],
+  name: config.name,
+  tagline: headline,
+  introduction,
+  email: publicEmail,
+  phone: publicPhone,
+  location: mapAddress,
+  timeZone: config.timeZone ?? '',
+  deskHours: parseOpeningHours(openingSchedule),
   enquiries: {
     title: 'Ask the pool desk',
     introduction:

@@ -4,20 +4,22 @@ import { DepthMarker } from '../../components/pool-art';
 import { PoolIcon } from '../../components/pool-icons';
 import { SiteLink } from '../../components/site-link';
 import { FullTimetableBoard } from '../../components/timetable-board';
+import { business } from '../../content/business';
 import { pools } from '../../content/pools';
 import { formatIsoDate, terms, termWeeks } from '../../content/terms';
 import { absoluteUrl } from '../../lib/paths';
+import { timeZoneLabel } from '../../lib/time-zone';
 
 export const metadata: Metadata = {
   title: 'Timetable',
-  description:
-    'Weekly swimming lesson timetable for Otter Pond Swim School in Seattle, with live spot counts, pool details and 10-week term dates.',
+  description: `Weekly swimming lesson timetable for ${business.name}, with live spot counts, pool details and 10-week term dates.`,
   alternates: { canonical: absoluteUrl('/timetable/') },
 };
 
 export default function TimetablePage() {
   const currentTerm = terms[0];
   const weeks = termWeeks(currentTerm);
+  const tz = timeZoneLabel(business.timeZone);
 
   return (
     <>
@@ -61,9 +63,8 @@ export default function TimetablePage() {
         }
       >
         <p>
-          Filter by level or day to find a time that fits your week. All times are Pacific time
-          (Seattle). Note the class ID (such as <code>wed-1600-pebbles</code>) when sending an
-          enquiry.
+          Filter by level or day to find a time that fits your week.{tz ? ` All times are ${tz}.` : ''}{' '}
+          Note the class ID (such as <code>wed-1600-pebbles</code>) when sending an enquiry.
         </p>
       </PageHead>
 

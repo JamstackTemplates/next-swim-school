@@ -29,15 +29,8 @@ export function businessStructuredData() {
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: "Across the path from Green Lake Park's east beach",
-      addressLocality: business.address.locality,
-      addressRegion: business.address.region,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.country,
-    },
-    openingHoursSpecification,
+    ...(business.location ? { address: business.location } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
   };
 
   const courses = levels.map(level => ({

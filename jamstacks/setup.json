@@ -1,0 +1,427 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "Main headline shown in the homepage hero."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your swim school in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Physical address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Pool desk hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "15:00–20:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "15:00–20:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "15:00–20:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "15:00–20:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "15:00–20:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:30–13:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "08:30–11:30"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/layout.tsx": "b6366194c2b12b0fe19d3db15ee2660f4a350ec016fb1d06a2dff4e74a2af8bb",
+    "app/levels/page.tsx": "792eaba6475f8d705ceed4b410e1e49ce661c03d318038c254664bb5e00cd50f",
+    "app/page.tsx": "2accd8662a12cc36a340f57da533e70a65173de1dc90087e6bbc475923f80690",
+    "app/water-safety/page.tsx": "edc47090a750105a2af97cdae183aa18d250bdefda49f88c271eac850a7631b0",
+    "components/school-details.tsx": "b221ef8621ad6d75d1e9275459861b9d7375314e23071c05a2193785d9781e27",
+    "content/business.ts": "d474f3922cf92fe809fbd88a843f7ef24b34a961a06d985c3f749747ffd5d75f",
+    "content/instructors.ts": "4cc291cbf7afc6218c4f3cdc133b57c4992a32536ae2b01deab8674f95fce3a8",
+    "content/safety.ts": "c855fabd4a0664d67388ac305d1ca3af1078d3fe5d2d2130fffd87c71209edf7",
+    "site.config.json": "1dbc51ff24b4e04c02fa88ded2cf3057f757297ac2913a03d42a950d54660ae3"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Little splashes to big lengths.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Small classes in a warm, shallow pond, eight levels from first bubbles to all four strokes, and a make-up swim when life gets in the way.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@next-swim-school.jamstacks.net\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(206) 555-0164\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"Across the path from Green Lake Park's east beach, Seattle, WA, 98115, US\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<region>[^,]+), (?<postal>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Tu 15:00–20:00; We 09:00–10:30, 15:00–20:00; Th-Fr 15:00–20:00; Sa 07:30–13:00; Su 08:30–11:30 (Make-up swims only)\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Tu (?<monTue>[^;]+); We 09:00–10:30, (?<wed>[^;]+); Th-Fr (?<thuFri>[^;]+); Sa (?<sat>[^;]+); Su (?<sun>[^ (]+).*",
+        "fields": {
+          "monday": "monTue",
+          "tuesday": "monTue",
+          "wednesday": "wed",
+          "thursday": "thuFri",
+          "friday": "thuFri",
+          "saturday": "sat",
+          "sunday": "sun"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/layout.tsx",
+      "find": " in Seattle",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "Green Lake, beaches",
+      "replace": "lakes, beaches"
+    },
+    {
+      "whenChanged": [
+        "name"
+      ],
+      "file": "app/levels/page.tsx",
+      "find": "a woven Otter Pond",
+      "replace": "a woven swim school"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/water-safety/page.tsx",
+      "find": "Northwest lakes",
+      "replace": "local lakes"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/instructors.ts",
+      "find": "across Green Lake",
+      "replace": "across the bay"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/safety.ts",
+      "find": "Respect cold Northwest lakes",
+      "replace": "Respect cold open water"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/safety.ts",
+      "find": "Northwest lakes stay cold",
+      "replace": "Lakes and oceans stay cold"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/school-details.tsx",
+      "find": "\"Seattle, WA\"",
+      "format": "tsValue",
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.addressLocality",
+              "address.addressRegion"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/school-details.tsx",
+      "find": "(\n  <EastBeachVignette />\n)",
+      "replace": "(\n  <SchoolLocationMap />\n)"
+    }
+  ]
+}

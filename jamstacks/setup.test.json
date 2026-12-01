@@ -1,0 +1,28 @@
+{
+  "domain": "kestrel-cove-swim.example",
+  "values": {
+    "name": "Kestrel & Cove Swim School",
+    "timeZone": "Europe/London",
+    "description": "Warm-pool swimming lessons in Brighton for babies, children and adults. Eight stages, a weekly timetable, catch-up swims and water-safety guides from Kestrel & Cove.",
+    "headline": "Calm water. Confident swimmers.",
+    "introduction": "Friendly café-side pool sessions for all ages, eight clear stages from floating to lap strokes, and easy catch-up lessons when plans change.",
+    "email": "desk@kestrel-cove-swim.example",
+    "phone": "+44 1273 555 019",
+    "address": {
+      "streetAddress": "14 Madeira Terrace, Seafront Pavilion",
+      "addressLocality": "Brighton",
+      "addressRegion": "East Sussex",
+      "postalCode": "BN2 1PS",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "09:00–18:30",
+      "tuesday": "09:00–18:30",
+      "wednesday": "09:00–18:30",
+      "thursday": "09:00–19:30",
+      "friday": "09:00–17:30",
+      "saturday": "08:00–14:00",
+      "sunday": ""
+    }
+  }
+}

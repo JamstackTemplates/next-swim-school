@@ -9,7 +9,6 @@ import { OpenBadge } from './open-badge';
 import {
   CopingEdge,
   DepthMarker,
-  EastBeachVignette,
   LaneRope,
   PipOnKickboard,
   PondHero,
@@ -17,6 +16,7 @@ import {
   WhistleLanyard,
 } from './pool-art';
 import { PoolIcon } from './pool-icons';
+import { schoolLocationVisual } from './school-details';
 import { SiteLink } from './site-link';
 
 type ChildrenProps = { children: ReactNode };
@@ -65,6 +65,7 @@ function HeroActions({ primary, secondary }: { primary: ReactNode; secondary: Re
 }
 
 function HeroStatus() {
+  if (business.deskHours.length === 0) return null;
   return (
     <div className="mt-5">
       <OpenBadge hours={business.deskHours} />
@@ -250,7 +251,7 @@ export function InstructorsOnDeck({
   );
 }
 
-/* 7. Visit us (desk hours + East Beach vignette) */
+/* 7. Visit us (desk hours + location) */
 export function VisitUs({
   eyebrow,
   heading,
@@ -260,36 +261,58 @@ export function VisitUs({
   heading: ReactNode;
   intro: ReactNode;
 }) {
+  const hasHours = business.deskHours.length > 0;
   return (
     <section aria-labelledby="home-visit-heading" className="water-band scroll-reveal border-y-[3px] border-ink py-14 sm:py-20">
       <div className="wrap grid gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="tile-panel p-6 sm:p-8 lg:col-span-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <DepthMarker>{eyebrow}</DepthMarker>
-            <OpenBadge hours={business.deskHours} />
+        {hasHours ? (
+          <div className="tile-panel p-6 sm:p-8 lg:col-span-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <DepthMarker>{eyebrow}</DepthMarker>
+              <OpenBadge hours={business.deskHours} />
+            </div>
+            <h2 id="home-visit-heading" className="mt-4 font-display text-2xl font-extrabold text-ink sm:text-3xl">
+              {heading}
+            </h2>
+            <p className="mt-2 text-sm text-muted">{intro}</p>
+            <div className="mt-5">
+              <DeskHoursTable hours={business.deskHours} />
+            </div>
           </div>
-          <h2 id="home-visit-heading" className="mt-4 font-display text-2xl font-extrabold text-ink sm:text-3xl">
-            {heading}
-          </h2>
-          <p className="mt-2 text-sm text-muted">{intro}</p>
-          <div className="mt-5">
-            <DeskHoursTable hours={business.deskHours} />
-          </div>
-        </div>
+        ) : null}
 
-        <div className="tile-panel flex flex-col gap-5 p-6 sm:p-8 lg:col-span-6">
-          <EastBeachVignette />
+        <div className={`tile-panel flex flex-col gap-5 p-6 sm:p-8 ${hasHours ? 'lg:col-span-6' : 'lg:col-span-12'}`}>
+          {business.location ? schoolLocationVisual : null}
           <div>
-            <h3 className="font-display text-xl font-extrabold text-ink">Find the pond</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">{business.location}</p>
+            {hasHours ? (
+              <h3 className="font-display text-xl font-extrabold text-ink">
+                {business.location ? 'Find the pond' : 'Get in touch'}
+              </h3>
+            ) : (
+              <>
+                <DepthMarker>{eyebrow}</DepthMarker>
+                <h2 id="home-visit-heading" className="mt-4 font-display text-2xl font-extrabold text-ink sm:text-3xl">
+                  {business.location ? 'Find the pond' : 'Get in touch'}
+                </h2>
+              </>
+            )}
+            {business.location ? (
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{business.location}</p>
+            ) : (
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                Write to our pool desk with your swimmer’s age and experience, and we’ll reply with suggested classes.
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 border-t-2 border-dashed border-grout pt-4 text-sm font-semibold">
             <a className="text-link wrap-anywhere" href={`mailto:${business.email}`}>
               {business.email}
             </a>
-            <a className="text-link tabular-nums" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
-              {business.phone}
-            </a>
+            {business.phone ? (
+              <a className="text-link tabular-nums" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
+                {business.phone}
+              </a>
+            ) : null}
           </div>
         </div>
       </div>

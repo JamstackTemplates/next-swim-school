@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { DarkModeToggle } from 'jamstacks';
+import { business } from '../content/business';
 import { LaneRope, Wordmark } from './pool-art';
 import { SiteLink } from './site-link';
 
@@ -21,7 +22,7 @@ export function SiteHeader() {
         <SiteLink
           href="/"
           className="no-underline hover:no-underline focus-visible:rounded-lg"
-          aria-label="Otter Pond Swim School — Home"
+          aria-label={`${business.name} — Home`}
         >
           <Wordmark />
         </SiteLink>

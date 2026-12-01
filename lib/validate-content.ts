@@ -42,7 +42,7 @@ export function validateAllContent(data?: {
   const termList = data?.terms ?? terms;
   const safetyList = data?.safetyTips ?? safetyTips;
 
-  validateHours(business.deskHours);
+  if (business.deskHours.length) validateHours(business.deskHours);
 
   // Unique IDs
   assertUniqueIds(poolList, 'pools');

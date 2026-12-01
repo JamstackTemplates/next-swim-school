@@ -38,6 +38,37 @@ export interface OpeningHours {
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 export const toMinutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
 
+/** Parse a compact schedule string (e.g. "Mo-Tu 15:00–20:00; We 09:00–10:30, 15:00–20:00; Su 08:30–11:30 (Make-up swims only)") into 7 OpeningHours entries, or [] when blank. */
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const rawEntry of schedule.split(';')) {
+    const entry = rawEntry.trim();
+    if (!entry) continue;
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? ([^(]+?)(?:\s+\(([^)]+)\))?$/.exec(entry);
+    if (!match) throw new Error(`Invalid opening hours: ${entry}`);
+    const [, start, end, periodsText, note] = match;
+    const first = days.indexOf(start);
+    const last = days.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry}`);
+    const periods: OpeningPeriod[] = periodsText.split(',').map(part => {
+      const m = /^(\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(part.trim());
+      if (!m) throw new Error(`Invalid opening hours: ${entry}`);
+      return { opens: m[1], closes: m[2] };
+    });
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens || hours[day].periods) throw new Error(`Opening hours repeat ${hours[day].day}`);
+      hours[day] =
+        periods.length === 1
+          ? { day: hours[day].day, opens: periods[0].opens, closes: periods[0].closes, ...(note ? { note } : {}) }
+          : { day: hours[day].day, periods, ...(note ? { note } : {}) };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
 /** Return the ordered list of opening periods for a weekday entry. */
 export function dayPeriods(entry: OpeningHours): OpeningPeriod[] {
   if (entry.periods !== undefined) return [...entry.periods];

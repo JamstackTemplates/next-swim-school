@@ -27,11 +27,8 @@ export default function HomePage() {
 
       <HomeHero>
         <HomeHero.Eyebrow>0.9 M · warm water · 90°F</HomeHero.Eyebrow>
-        <HomeHero.Heading>Little splashes to big lengths.</HomeHero.Heading>
-        <HomeHero.Intro>
-          Small classes in a warm, shallow pond, eight levels from first bubbles to all four strokes,
-          and a make-up swim when life gets in the way.
-        </HomeHero.Intro>
+        <HomeHero.Heading>{business.tagline}</HomeHero.Heading>
+        <HomeHero.Intro>{business.introduction}</HomeHero.Intro>
         <HomeHero.Actions
           primary="Ask about a free level check"
           secondary="See the timetable"
@@ -89,7 +86,11 @@ export default function HomePage() {
       <VisitUs
         eyebrow="VISIT THE POND"
         heading="Pool desk hours"
-        intro={`Questions in person or by phone? Our front desk answers during the hours below (${business.timeZone}).`}
+        intro={
+          business.phone
+            ? `Questions in person or by phone? Our front desk answers during the hours below${business.timeZone ? ` (${business.timeZone})` : ''}.`
+            : `Questions before you visit? Our front desk answers during the hours below${business.timeZone ? ` (${business.timeZone})` : ''}.`
+        }
       />
 
       <ClosingCta
